@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentor Digital 360 - Autogestión Académica y Bienestar</title>
+    <meta name="description" content="Mentor Digital 360 es tu compañero de autogestión integral. Organiza tus estudios, haz seguimiento de tu salud emocional y física, y mantén el foco en tus metas y aspiraciones.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons for beautiful icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for Radar Chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div id="app-container" class="theme-cold">
+        <!-- Banner Offline -->
+        <div id="offline-banner" class="hidden">
+            <i data-lucide="wifi-off"></i>
+            <span>Operando en modo offline. Los datos se sincronizarán al recuperar la red.</span>
+        </div>
+
+        <!-- Dynamic Content Area -->
+        <main id="main-content">
+            <!-- Loading Screen / Shimmer Placeholder -->
+            <div id="loading-screen" class="screen active">
+                <div class="shimmer-card header-shimmer"></div>
+                <div class="shimmer-card"></div>
+                <div class="shimmer-card"></div>
+                <div class="shimmer-card"></div>
+            </div>
+
+            <!-- SCR-01: Dashboard 360 -->
+            <section id="scr-01" class="screen">
+                <div class="dashboard-layout">
+                    <!-- Barra Lateral (Centro de Control) -->
+                    <aside class="dashboard-sidebar">
+                        <div class="sidebar-brand">
+                            <i data-lucide="brain-circuit" class="brand-icon"></i>
+                            <div class="brand-text">
+                                <span class="brand-title">DESARROLLO</span>
+                                <span class="brand-subtitle">INTEGRAL</span>
+                            </div>
+                        </div>
+
+                        <div class="user-profile">
+                            <div class="user-avatar"><i data-lucide="user"></i></div>
+                            <div class="user-details">
+                                <h3>¡Hola, <span id="user-greeting-name">Invitado</span>!</h3>
+                                <span class="user-level"><span class="status-dot"></span> Nivel 12: Aprendiz Equilibrado</span>
+                            </div>
+                        </div>
+
+                        <!-- Mentor IA Widget -->
+                        <div class="mentor-widget">
+                            <h4>Tu Mentor IA</h4>
+                            <div class="mentor-avatar-container">
+                                <div class="bot-avatar">🤖</div>
+                                <div class="bot-bubble" id="bot-bubble-greeting">¡Hola, <span id="bot-greeting-name">Invitado</span>! ¿Cómo te sientes hoy?</div>
+                            </div>
+                            <div class="mentor-input">
+                                <input type="text" id="quick-chat-input" placeholder="Escribe tu mensaje...">
+                            </div>
+                        </div>
+
+                        <!-- Gamificación -->
+                        <div class="gamification-module">
+                            <div class="progress-item">
+                                <div class="progress-label"><span>Progreso Global de Crecimiento:</span> <span id="global-progress-val">65%</span></div>
+                                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 65%;"></div></div>
+                            </div>
+                            
+                            <div class="streak-item">
+                                <span>Racha de Consistencia:</span> <span class="streak-count">21 días 🔥</span>
+                            </div>
+
+                            <div class="badges-section">
+                                <h4>Insignias</h4>
+                                <div class="badges-list">
+                                    <div class="badge-item"><span class="badge-icon">🛡️</span><span>Planificador</span></div>
+                                    <div class="badge-item"><span class="badge-icon">🧘</span><span>Meditador</span></div>
+                                    <div class="badge-item"><span class="badge-icon">⭐</span><span>Constante</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="btn-register-day" class="btn-primary-large" onclick="Router.navigate('scr-02')">
+                            REGISTRAR MI DÍA <i data-lucide="edit-3"></i>
+                        </button>
+
+                        <div class="sidebar-footer">
+                            <button class="settings-btn"><i data-lucide="settings"></i> Settings</button>
+                            <button id="theme-toggle-btn" class="icon-btn theme-btn" aria-label="Cambiar tema"><i data-lucide="palette"></i></button>
+                        </div>
+                    </aside>
+
+                    <!-- Área Principal (Centro de Crecimiento) -->
+                    <main class="dashboard-main">
+                        <header class="main-header">
+                            <h2>Tu Centro de Crecimiento</h2>
+                            <label class="daily-goal-checkbox">
+                                <input type="checkbox" id="daily-goal-check">
+                                <span>Meta del Día: Leer 30 min de "Psicología del Éxito"</span>
+                            </label>
+                        </header>
+
+                        <div class="dashboard-grid-4">
+                            <!-- Cuadrante 1: Calendario -->
+                            <article class="dash-card card-calendar clickable" onclick="Router.navigate('scr-05')">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
+                                    <h3 style="margin:0;">Mi Calendario Semanal</h3>
+                                    <button class="btn-secondary" id="add-activity-btn-dashboard" style="font-size:0.75rem; padding:4px 8px; border-radius:6px; background:#F8FAFC; border:1px solid #E2E8F0; cursor:pointer; font-weight:500;">+ Añadir actividad</button>
+                                </div>
+                                <div class="mini-weekly-calendar">
+                                    <!-- Renderizado por JS -->
+                                    <div class="week-days">
+                                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span>
+                                    </div>
+                                    <div class="week-grid" id="mini-calendar-grid">
+                                        <!-- Bloques simulados o reales -->
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Cuadrante 2: Aspiraciones -->
+                            <article class="dash-card card-aspirations clickable" onclick="Router.navigate('scr-08')">
+                                <h3>Tus Aspiraciones Activas</h3>
+                                <div class="mini-goals-list" id="mini-goals-list">
+                                    <!-- Renderizado por JS -->
+                                </div>
+                            </article>
+
+                            <!-- Cuadrante 3: Balance -->
+                            <article class="dash-card card-balance">
+                                <h3>Balance: Academia vs. Bienestar</h3>
+                                <div class="radar-chart-container">
+                                    <canvas id="balanceRadarChart"></canvas>
+                                </div>
+                            </article>
+
+                            <!-- Cuadrante 4: Bitácora -->
+                            <article class="dash-card card-journal clickable" onclick="Router.navigate('scr-07')">
+                                <div class="card-header-flex">
+                                    <h3>Tu Bitácora de Vida</h3>
+                                    <button class="btn-small-outline" onclick="Router.navigate('scr-07'); event.stopPropagation();">Ver detalles</button>
+                                </div>
+                                <div class="mini-journal-list" id="mini-journal-list">
+                                    <!-- Renderizado por JS -->
+                                </div>
+                            </article>
+                        </div>
+                    </main>
+                </div>
+            </section>
+
+            <!-- SCR-02: Formulario de Registro Integral -->
+            <section id="scr-02" class="screen">
+                <header class="screen-header">
+                    <button class="back-btn icon-btn" id="cancel-register-btn"><i data-lucide="arrow-left"></i></button>
+                    <h2>Registro del Día</h2>
+                </header>
+
+                <form id="register-form" class="form-container">
+                    <!-- Academic Section -->
+                    <fieldset class="form-section">
+                        <legend><i data-lucide="graduation-cap"></i> Pilar Académico</legend>
+                        <div class="form-group">
+                            <label for="task-title-input">Nueva Tarea Académica</label>
+                            <input type="text" id="task-title-input" placeholder="Ej. Estudiar Cálculo I" maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Clasificación</label>
+                            <div class="tag-selector">
+                                <label class="tag-option active">
+                                    <input type="radio" name="task-tag" value="prioridad" checked hidden>
+                                    <span>Prioridad</span>
+                                </label>
+                                <label class="tag-option">
+                                    <input type="radio" name="task-tag" value="repaso" hidden>
+                                    <span>Repaso</span>
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- Wellbeing Section -->
+                    <fieldset class="form-section">
+                        <legend><i data-lucide="heart"></i> Pilar Bienestar *</legend>
+                        <div class="form-group">
+                            <label>¿Cómo te sientes emocionalmente hoy?</label>
+                            <div class="emoji-selector" id="emotion-selector">
+                                <button type="button" class="emoji-btn" data-emotion="sad" aria-label="Triste">😢</button>
+                                <button type="button" class="emoji-btn" data-emotion="worried" aria-label="Preocupado">😕</button>
+                                <button type="button" class="emoji-btn" data-emotion="neutral" aria-label="Neutral">😐</button>
+                                <button type="button" class="emoji-btn" data-emotion="happy" aria-label="Feliz">🙂</button>
+                                <button type="button" class="emoji-btn" data-emotion="excited" aria-label="Muy feliz / Activo">😄</button>
+                            </div>
+                            <input type="hidden" id="emotion-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label>¿Cómo está tu estado físico hoy?</label>
+                            <div class="physical-selector" id="physical-selector">
+                                <button type="button" class="physical-btn" data-physical="tired">Cansado</button>
+                                <button type="button" class="physical-btn" data-physical="normal">Normal</button>
+                                <button type="button" class="physical-btn" data-physical="active">Activo</button>
+                            </div>
+                            <input type="hidden" id="physical-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mental-notes-input">Notas de salud mental (opcional)</label>
+                            <textarea id="mental-notes-input" placeholder="¿Qué hay en tu mente hoy? Puedes escribir tus pensamientos, preocupaciones o logros..." rows="3" maxlength="500"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- Aspirations Section -->
+                    <fieldset class="form-section">
+                        <legend><i data-lucide="compass"></i> Pilar Aspiraciones</legend>
+                        <div class="form-group">
+                            <label for="goal-deposit-input">Registrar ahorro o progreso ($)</label>
+                            <input type="number" id="goal-deposit-input" placeholder="Ej. 15" min="0" step="any">
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" id="save-register-btn" class="submit-btn">Guardar Registro</button>
+                </form>
+            </section>
+
+            <!-- SCR-03: Chat con el Mentor Bot -->
+            <section id="scr-03" class="screen">
+                <header class="screen-header">
+                    <button class="back-btn icon-btn" id="chat-back-btn"><i data-lucide="arrow-left"></i></button>
+                    <div class="bot-header-info">
+                        <h2>Mentor Digital</h2>
+                        <span class="bot-status">En línea</span>
+                    </div>
+                </header>
+
+                <div class="chat-container">
+                    <!-- Message History -->
+                    <div class="chat-messages" id="chat-messages-box">
+                        <!-- Dynamic Messages -->
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="chat-input-area">
+                        <!-- Chips Quick Questions -->
+                        <div class="chat-chips" id="chat-chips-container">
+                            <button class="chip-btn" data-prompt="Necesito motivación hoy">Necesito motivación</button>
+                            <button class="chip-btn" data-prompt="¿Cómo evito procrastinar?">¿Cómo evito procrastinar?</button>
+                            <button class="chip-btn" data-prompt="Consejo para el estrés académico">Consejo para el estrés</button>
+                        </div>
+                        <form id="chat-form" class="chat-form">
+                            <input type="text" id="chat-input" placeholder="Escribe un mensaje al mentor..." autocomplete="off" required>
+                            <button type="submit" id="chat-send-btn" class="icon-btn send-btn"><i data-lucide="send"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCR-04: Configuración de Metas -->
+            <section id="scr-04" class="screen">
+                <header class="screen-header">
+                    <button class="back-btn icon-btn" id="cancel-goal-btn"><i data-lucide="arrow-left"></i></button>
+                    <h2>Configurar Meta</h2>
+                </header>
+
+                <form id="goal-form" class="form-container">
+                    <fieldset class="form-section">
+                        <legend><i data-lucide="compass"></i> Mi Meta de Crecimiento</legend>
+                        <div class="form-group">
+                            <label for="goal-title-input">Nombre de la Meta / Viaje</label>
+                            <input type="text" id="goal-title-input" placeholder="Ej. Ahorro para Viaje a Japón" required maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-target-input">Monto Objetivo ($)</label>
+                            <input type="number" id="goal-target-input" placeholder="Ej. 2000" min="1" required step="any">
+                        </div>
+                        <div class="form-group">
+                            <label for="goal-current-input">Monto Inicial Ahorrado ($)</label>
+                            <input type="number" id="goal-current-input" placeholder="Ej. 0" min="0" step="any" value="0">
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" id="save-goal-btn" class="submit-btn">Guardar Meta</button>
+                </form>
+            </section>
+
+            <!-- SCR-05: Detalle Académico con Calendario -->
+            <section id="scr-05" class="screen">
+                <header class="screen-header">
+                    <button class="back-btn icon-btn" id="academic-back-btn"><i data-lucide="arrow-left"></i></button>
+                    <h2>Académico</h2>
+                </header>
+
+                <div class="academic-detail-container">
+                    <!-- Calendario Simplificado -->
+                    <div class="calendar-section">
+                        <div class="calendar-header">
+                            <button class="calendar-nav-btn" id="prev-year"><i data-lucide="chevrons-left"></i></button>
+                            <button class="calendar-nav-btn" id="prev-month"><i data-lucide="chevron-left"></i></button>
+                            <h3 id="calendar-month-year">Enero 2026</h3>
+                            <button class="calendar-nav-btn" id="next-month"><i data-lucide="chevron-right"></i></button>
+                            <button class="calendar-nav-btn" id="next-year"><i data-lucide="chevrons-right"></i></button>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid">
+                            <!-- Días generados dinámicamente -->
+                        </div>
+                        <!-- Leyenda de urgencia -->
+                        <div class="urgency-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #561C24;"></div>
+                                <span>Entrega muy cercana</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #6D2932;"></div>
+                                <span>Entrega cercana</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #C7B7A3;"></div>
+                                <span>Falta poco</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #E8D8C4;"></div>
+                                <span>Falta mucho</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Tareas del Día -->
+                    <div class="day-tasks-section">
+                        <h3>Tareas y Exámenes del Día</h3>
+                        <div id="day-tasks-list">
+                            <!-- Tareas del día seleccionado -->
+                        </div>
+                    </div>
+
+                    <!-- Lista de Deberes Diarios -->
+                    <div class="daily-todos-section">
+                        <h3>Deberes de Hoy</h3>
+                        <div id="daily-todos-list">
+                            <!-- Deberes pendientes -->
+                        </div>
+                    </div>
+
+                    <!-- Horario Personalizable -->
+                    <div class="schedule-section">
+                        <h3>Horario Personalizable</h3>
+                        <div class="schedule-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #E2B8AD;"></div>
+                                <span>Horario 1</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #87564B;"></div>
+                                <span>Horario 2</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #6D322A;"></div>
+                                <span>Horario 3</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #D2BDAB;"></div>
+                                <span>Horario 4</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #CFA195;"></div>
+                                <span>Horario 5</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #A59383;"></div>
+                                <span>Horario 6</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background-color: #C6B8AB;"></div>
+                                <span>★ BIENESTAR</span>
+                            </div>
+                        </div>
+                        <div class="schedule-grid" id="schedule-grid">
+                            <!-- Horario generado dinámicamente -->
+                        </div>
+                        <button class="btn-secondary" id="edit-schedule-btn">Editar Horario</button>
+                    </div>
+
+                    <!-- Botón para agregar nueva tarea con fecha -->
+                    <button class="fab-btn secondary-fab" id="add-task-with-date-btn">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCR-06: Todas las Tareas -->
+            <section id="scr-06" class="screen">
+                <header class="screen-header">
+                    <button class="back-btn icon-btn" id="tasks-back-btn"><i data-lucide="arrow-left"></i></button>
+                    <h2>Todas las Tareas</h2>
+                </header>
+
+                <div class="all-tasks-container">
+                    <!-- Filtros -->
+                    <div class="tasks-filters">
+                        <button class="filter-btn active" data-filter="all">Todas</button>
+                        <button class="filter-btn" data-filter="pending">Pendientes</button>
+                        <button class="filter-btn" data-filter="completed">Completadas</button>
+                    </div>
+
+                    <!-- Lista de todas las tareas -->
+                    <div id="all-tasks-list">
+                        <!-- Tareas generadas dinámicamente -->
+                    </div>
+
+                    <!-- Botón para agregar nueva tarea -->
+                    <button class="fab-btn secondary-fab" id="add-task-btn">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- SCR-07: Detalle Bienestar -->
+            <section id="scr-07" class="screen">
+                <header class="screen-header">
+                    <button class="back-btn icon-btn" id="wellbeing-back-btn"><i data-lucide="arrow-left"></i></button>
+                    <h2>Bienestar</h2>
+                </header>
+
+                <div class="wellbeing-detail-container">
+                    <!-- Calendario de Cumpleaños -->
+                    <div class="calendar-section">
+                        <h3>Calendario de Cumpleaños</h3>
+                        <div class="calendar-header">
+                            <button class="calendar-nav-btn" id="prev-month-birthday"><i data-lucide="chevron-left"></i></button>
+                            <h3 id="birthday-month-year">Enero 2026</h3>
+                            <button class="calendar-nav-btn" id="next-month-birthday"><i data-lucide="chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-grid" id="birthday-calendar-grid">
+                            <!-- Días generados dinámicamente -->
+                        </div>
+                        <button class="btn-secondary" id="add-birthday-btn">Agregar Cumpleaños</button>
+                    </div>
+
+                    <!-- Lista de Cumpleaños Próximos -->
+                    <div class="day-tasks-section">
+                        <h3>Cumpleaños Próximos</h3>
+                        <div id="birthdays-list">
+                            <!-- Cumpleaños generados dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Diario del Día -->
+                    <div class="daily-todos-section">
+                        <h3>Diario del Día</h3>
+                        <div style="display:flex; gap:10px; margin-bottom:12px;">
+                            <input type="text" id="journal-title-input" placeholder="Título de tu entrada..." style="flex:1; padding:10px; border:1px solid var(--border-color); border-radius:8px; font-family:inherit;">
+                        </div>
+                        <textarea id="daily-journal-text" placeholder="¿Cómo fue tu día? Escribe libremente aquí..." rows="4" style="width:100%; padding:10px; border:1px solid var(--border-color); border-radius:8px; font-family:inherit; margin-bottom:12px;"></textarea>
+                        <button class="btn-primary" id="save-journal-entry-btn" style="width:100%;">Guardar Entrada</button>
+                        
+                        <h4 style="margin-top:24px; margin-bottom:12px;">Registros Anteriores</h4>
+                        <div id="journal-entries-list" style="display:flex; flex-direction:column; gap:12px;">
+                            <!-- Entradas de bitácora dinámicas -->
+                        </div>
+                    </div>
+
+                    <!-- Notas Adicionales -->
+                    <div class="daily-todos-section">
+                        <h3>Notas Adicionales</h3>
+                        <textarea id="additional-notes" placeholder="Agrega notas importantes sobre tu bienestar..." rows="3" maxlength="500"></textarea>
+                        <button class="btn-secondary" id="save-notes-btn">Guardar Notas</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCR-08: Detalle Aspiraciones -->
+            <section id="scr-08" class="screen">
+                <header class="screen-header">
+                    <button class="back-btn icon-btn" id="aspirations-back-btn"><i data-lucide="arrow-left"></i></button>
+                    <h2>Aspiraciones</h2>
+                </header>
+
+                <div class="aspirations-detail-container">
+                    <!-- Formulario y Lista de Aspiraciones -->
+                    <div class="life-goals-section">
+                        <h3>Añadir Nueva Meta</h3>
+                        <div style="display:flex; gap:10px; margin-bottom: 20px;">
+                            <input type="text" id="new-aspiration-input" placeholder="Ej: Aprender React..." style="flex:1; padding:10px; border:1px solid var(--border-color); border-radius:8px; font-family:inherit;">
+                            <button class="btn-primary" id="add-aspiration-btn" style="padding: 0 16px;">Añadir Meta</button>
+                        </div>
+                        
+                        <h3>Tus Metas Activas</h3>
+                        <div id="dynamic-aspirations-list" style="display:flex; flex-direction:column; gap:16px;">
+                            <!-- Metas generadas dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Meta Activa de Ahorro -->
+                    <div class="day-tasks-section">
+                        <h3>Meta de Ahorro Activa</h3>
+                        <div id="active-savings-goal">
+                            <!-- Meta activa -->
+                        </div>
+                        <button class="btn-secondary" id="set-savings-goal-btn">Establecer Meta de Ahorro</button>
+                    </div>
+
+                    <!-- Progreso de Metas -->
+                    <div class="day-tasks-section">
+                        <h3>Progreso de Metas</h3>
+                        <div id="goals-progress-list">
+                            <!-- Progreso de metas -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCR-09: Horario Personalizado -->
+            <section id="scr-09" class="screen">
+                <header class="screen-header">
+                    <button class="back-btn icon-btn" id="schedule-back-btn"><i data-lucide="arrow-left"></i></button>
+                    <h2>Mi Horario</h2>
+                </header>
+
+                <div class="schedule-detail-container">
+                    <!-- Leyenda de colores -->
+                    <div class="schedule-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #E2B8AD;"></div>
+                            <span>Horario 1</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #87564B;"></div>
+                            <span>Horario 2</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #6D322A;"></div>
+                            <span>Horario 3</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #D2BDAB;"></div>
+                            <span>Horario 4</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #CFA195;"></div>
+                            <span>Horario 5</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #A59383;"></div>
+                            <span>Horario 6</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background-color: #C6B8AB;"></div>
+                            <span>★ BIENESTAR</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid de horario -->
+                    <div class="schedule-section">
+                        <h3>Horario Semanal</h3>
+                        <div class="schedule-grid" id="schedule-detail-grid">
+                            <!-- Horario generado dinámicamente -->
+                        </div>
+                        <button class="btn-secondary" id="edit-schedule-detail-btn">Editar Horario</button>
+                    </div>
+
+                    <!-- Clases/Actividades -->
+                    <div class="day-tasks-section">
+                        <h3>Mis Clases/Actividades</h3>
+                        <div id="schedule-activities-list">
+                            <!-- Actividades generadas dinámicamente -->
+                        </div>
+                        <button class="btn-secondary" id="add-activity-btn">Agregar Actividad</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation Bar (Visible in Dashboard SCR-01 and SCR-03) -->
+        <nav class="bottom-nav" id="bottom-navigation">
+            <button class="nav-item active" id="nav-home">
+                <i data-lucide="home"></i>
+                <span>Inicio</span>
+            </button>
+            <button class="nav-item" id="nav-chat">
+                <i data-lucide="message-square"></i>
+                <span>Mentor Bot</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ONBOARDING MODAL -->
+    <div id="onboarding-modal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; justify-content: center; align-items: center;">
+        <div class="modal-content" style="background: white; padding: 32px; border-radius: 24px; max-width: 400px; width: 90%; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 16px;">🚀</div>
+            <h2 style="margin-bottom: 8px;">¡Bienvenido a Antigravity!</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 24px;">Para comenzar a personalizar tu experiencia, dinos cómo te llamas.</p>
+            <input type="text" id="onboarding-name-input" placeholder="Tu nombre..." style="width: 100%; padding: 14px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 1.1rem; text-align: center; margin-bottom: 20px; font-family: inherit;">
+            <button id="onboarding-submit-btn" class="btn-primary" style="width: 100%; padding: 14px; font-size: 1.1rem;">Comenzar mi viaje</button>
+        </div>
+    </div>
+
+    <!-- SCHEDULE EVENT MODAL -->
+    <div id="schedule-event-modal" class="modal-overlay" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 900; justify-content: center; align-items: center;">
+        <div class="modal-content" style="background: white; padding: 24px; border-radius: 20px; max-width: 400px; width: 90%;">
+            <h3 style="margin-top: 0; margin-bottom: 20px;">Añadir Evento</h3>
+            
+            <div class="form-group" style="margin-bottom: 16px;">
+                <label>Nombre del evento</label>
+                <input type="text" id="event-title-input" placeholder="Ej: Clase de Matemáticas" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+            </div>
+            
+            <div style="display:flex; gap:16px; margin-bottom: 16px;">
+                <div class="form-group" style="flex:1;">
+                    <label>Hora Inicio</label>
+                    <input type="time" id="event-start-input" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+                </div>
+                <div class="form-group" style="flex:1;">
+                    <label>Hora Fin</label>
+                    <input type="time" id="event-end-input" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc;">
+                </div>
+            </div>
+            
+            <div class="form-group" style="margin-bottom: 24px;">
+                <label>Tipo de Evento</label>
+                <select id="event-type-input" style="width:100%; padding:10px; border-radius:8px; border:1px solid #ccc; font-family:inherit;">
+                    <option value="academic">Académico (Azul)</option>
+                    <option value="wellbeing">Bienestar (Verde)</option>
+                    <option value="leisure">Descanso (Naranja)</option>
+                </select>
+            </div>
+            
+            <div style="display:flex; gap:12px;">
+                <button id="cancel-event-btn" class="btn-secondary" style="flex:1; border:none; background:#f0f0f0; color:#333; padding:12px; border-radius:8px; cursor:pointer;">Cancelar</button>
+                <button id="save-event-btn" class="btn-primary" style="flex:1; border:none; background:#1F4E5B; color:white; padding:12px; border-radius:8px; cursor:pointer;">Guardar Evento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase Client CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

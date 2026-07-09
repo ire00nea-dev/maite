@@ -1,0 +1,204 @@
+{
+  "main": {
+    "id": "9bb361820223f1c5",
+    "type": "split",
+    "children": [
+      {
+        "id": "8a052e10adeda0e3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ff10068d733c2130",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "Nueva pestaña"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "2b733bc43719571b",
+    "type": "split",
+    "children": [
+      {
+        "id": "a41044e51d5130d7",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6a6de706c2e1c657",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "1d48ef6a130b5deb",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "ce888c7330323285",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "cb09fd19cc8b71c7",
+    "type": "split",
+    "children": [
+      {
+        "id": "94be8bf2107a454f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "874854cf724a2c0c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "doc/promtps-maestro (1).md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes de promtps-maestro (1)"
+            }
+          },
+          {
+            "id": "c706f5725bf9ebc9",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "doc/promtps-maestro (1).md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes de promtps-maestro (1)"
+            }
+          },
+          {
+            "id": "2d87093d32254d8f",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "4398097e4eebea57",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "57bb2337f178fb71",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "doc/promtps-maestro (1).md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema de promtps-maestro (1)"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "ff10068d733c2130",
+  "lastOpenFiles": [
+    "doc/DOC-2-TRD (1).md",
+    "doc/DOC-1-PRD (1).md",
+    "doc/promtps-maestro (1).md",
+    "supabase/functions/mentor-chat/index.ts",
+    "supabase/functions/mentor-chat",
+    "supabase/functions",
+    "supabase",
+    "README.md",
+    "vercel.json",
+    "database.sql",
+    "app.js",
+    "index.css",
+    "index.html",
+    "doc/estado-actual.md",
+    "doc/DOC-7-Ejecucion.md",
+    "doc/DOC-6-Plan.md",
+    "doc/DOC-5-Backend.md",
+    "doc/DOC-4-AppFlow (1).md",
+    "doc/DOC-3-UI-UX (1).md"
+  ]
+}
